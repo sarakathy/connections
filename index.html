@@ -3,29 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Connection Machine — Make Creative Inventions!</title>
+<title>Build Up — A Creative Connections Game</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --purple: #ac1ca1;
     --purple-dark: #7a1272;
-    --yellow: #ffca05;
-    --yellow-dark: #c49900;
-    --pink: #ea0088;
-    --pink-dark: #b20068;
+    --navy: #0d2b6e;
     --blue: #1479d1;
     --blue-dark: #0d5da0;
     --orange: #ffa32a;
     --orange-dark: #c07800;
     --green: #89d808;
-    --green-dark: #5a9000;
+    --green-dark: #4d7a04;
     --bg: #ebecf4;
     --white: #ffffff;
-    --text-dark: #1a1a2e;
-    --text-mid: #2d2d4a;
-    --card-radius: 20px;
-    --shadow: 0 4px 20px rgba(0,0,0,0.12);
+    --ink: #0c1a4a;
+    --ink-mid: #1e2f60;
+    --card-radius: 18px;
+    --shadow: 0 4px 18px rgba(13,43,110,0.10);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,9 +30,9 @@
   body {
     font-family: 'Nunito', sans-serif;
     background: var(--bg);
-    color: var(--text-dark);
+    color: var(--ink);
     min-height: 100vh;
-    padding: 1rem;
+    padding: 1rem 1rem 3rem;
   }
 
   .sr-only {
@@ -44,282 +41,202 @@
     clip: rect(0,0,0,0); white-space: nowrap; border: 0;
   }
 
-  .page {
-    max-width: 950px;
-    margin: 0 auto;
-  }
+  .page { max-width: 820px; margin: 0 auto; }
 
-  /* HEADER */
-  .header {
-    text-align: center;
-    padding: 2rem 1rem 1rem;
-    position: relative;
-  }
-
-  .header-badge {
-    display: inline-block;
-    background: var(--purple);
-    color: var(--white);
-    font-family: 'Fredoka One', cursive;
-    font-size: 0.85rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.35rem 1.2rem;
-    border-radius: 999px;
-    margin-bottom: 0.75rem;
-  }
+  /* ── HEADER ── */
+  header { text-align: center; padding: 2.5rem 1rem 1.5rem; }
 
   h1 {
     font-family: 'Fredoka One', cursive;
-    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-size: clamp(2.8rem, 8vw, 4.2rem);
     color: var(--purple);
-    line-height: 1.1;
+    line-height: 1;
+    letter-spacing: -0.01em;
     margin-bottom: 0.5rem;
   }
 
-  .subtitle {
+  .tagline {
     font-size: clamp(1rem, 2.5vw, 1.15rem);
-    color: var(--text-mid);
-    max-width: 580px;
+    color: var(--ink-mid);
+    font-weight: 700;
+    max-width: 520px;
     margin: 0 auto;
-    line-height: 1.6;
-    font-weight: 600;
+    line-height: 1.55;
   }
 
-  /* INTRO CARD */
-  .intro-card {
+  /* ── INTRO ── */
+  .intro {
     background: var(--white);
     border-radius: var(--card-radius);
-    padding: 1.5rem 2rem;
-    margin: 1.5rem 0;
-    border-left: 6px solid var(--yellow);
+    padding: 1.5rem 1.75rem;
+    margin: 1.25rem 0 2rem;
+    border-left: 6px solid var(--orange);
     box-shadow: var(--shadow);
   }
+  .intro p { font-size: 1rem; line-height: 1.75; color: var(--ink-mid); margin-bottom: 0.7rem; }
+  .intro p:last-child { margin-bottom: 0; }
 
-  .intro-card p {
-    font-size: 1rem;
-    line-height: 1.75;
-    color: var(--text-mid);
+  /* ── STEPS ── */
+  .step {
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .step.active { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+  .step-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
+
+  .step-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    white-space: nowrap;
   }
 
-  .intro-card strong {
-    color: var(--purple);
+  .step-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.25rem;
+    color: var(--navy);
   }
 
-  /* SPINNERS SECTION */
-  .spinners-section {
+  /* ── SPINNERS ── */
+  .spinners-row {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 1rem;
+    grid-template-columns: 1fr 48px 1fr;
+    gap: 0.75rem;
     align-items: center;
-    margin: 2rem 0;
   }
 
-  @media (max-width: 600px) {
-    .spinners-section {
-      grid-template-columns: 1fr;
-    }
-    .plus-connector {
-      justify-self: center;
-    }
+  @media (max-width: 500px) {
+    .spinners-row { grid-template-columns: 1fr 32px 1fr; gap: 0.5rem; }
   }
 
   .spinner-card {
     background: var(--white);
     border-radius: var(--card-radius);
-    padding: 1.5rem;
+    padding: 1rem;
     box-shadow: var(--shadow);
     text-align: center;
-    position: relative;
-    overflow: hidden;
     border: 3px solid transparent;
     transition: border-color 0.3s;
   }
+  .spinner-card.spinning { border-color: var(--orange); }
+  .spinner-card.revealed { border-color: var(--green); }
 
-  .spinner-card.spinning {
-    border-color: var(--yellow);
+  /* Row: left triangle + drum + right triangle */
+  .drum-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0.75rem;
   }
 
-  .spinner-card.revealed {
-    border-color: var(--green);
+  /* CSS triangle pointers — point inward toward the selected word */
+  .tri { width: 0; height: 0; flex-shrink: 0; }
+  .tri-left  {
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+    border-right: 13px solid var(--purple);
+  }
+  .tri-right {
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+    border-left: 13px solid var(--purple);
   }
 
-  .spinner-label {
-    font-family: 'Fredoka One', cursive;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-mid);
-    margin-bottom: 1rem;
-    opacity: 0.7;
-  }
-
-  .drum-wrapper {
-    height: 120px;
+  .drum-wrap {
+    flex: 1;
+    height: 80px;
     overflow: hidden;
     position: relative;
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--bg);
-    margin-bottom: 1rem;
   }
 
   .drum-track {
     position: absolute;
     width: 100%;
-    left: 0;
-    top: 0;
+    left: 0; top: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    transition: top 0.05s linear;
   }
 
   .drum-item {
-    height: 120px;
+    height: 80px;
+    width: 100%;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    padding: 0.5rem;
-    gap: 0.25rem;
+    padding: 0 0.5rem;
   }
 
-  .drum-emoji {
-    font-size: 2.8rem;
-    line-height: 1;
+  .drum-word {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1rem, 3vw, 1.35rem);
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.2;
   }
 
-  .drum-text {
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 1rem;
-    color: var(--text-dark);
-  }
-
-  /* gradient fade top/bottom of drum */
-  .drum-wrapper::before,
-  .drum-wrapper::after {
+  /* Fade top/bottom — nothing crosses the center word */
+  .drum-wrap::before,
+  .drum-wrap::after {
     content: '';
     position: absolute;
     left: 0; right: 0;
-    height: 35px;
+    height: 20px;
     z-index: 2;
     pointer-events: none;
   }
-  .drum-wrapper::before { top: 0; background: linear-gradient(to bottom, var(--bg), transparent); }
-  .drum-wrapper::after  { bottom: 0; background: linear-gradient(to top, var(--bg), transparent); }
+  .drum-wrap::before { top: 0;    background: linear-gradient(to bottom, var(--bg), transparent); }
+  .drum-wrap::after  { bottom: 0; background: linear-gradient(to top,   var(--bg), transparent); }
 
-  /* center line indicator */
-  .drum-line {
-    position: absolute;
-    left: 8px; right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    height: 2px;
-    background: var(--purple);
-    z-index: 3;
-    border-radius: 1px;
-    pointer-events: none;
-  }
-  .drum-line::before, .drum-line::after {
-    content: '';
-    position: absolute;
-    top: 50%; transform: translateY(-50%);
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--purple);
-  }
-  .drum-line::before { left: -4px; }
-  .drum-line::after  { right: -4px; }
-
-  .spin-btn {
+  .plus-sign {
     font-family: 'Fredoka One', cursive;
-    font-size: 1.1rem;
-    background: var(--purple);
-    color: var(--white);
-    border: none;
-    border-radius: 999px;
-    padding: 0.6rem 1.8rem;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
-    letter-spacing: 0.04em;
-  }
-
-  .spin-btn:hover { background: var(--purple-dark); }
-  .spin-btn:active { transform: scale(0.97); }
-  .spin-btn:focus-visible {
-    outline: 3px solid var(--yellow);
-    outline-offset: 3px;
-  }
-  .spin-btn:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-  }
-
-  .plus-connector {
-    font-family: 'Fredoka One', cursive;
-    font-size: 3rem;
+    font-size: 2.2rem;
     color: var(--orange);
     text-align: center;
     line-height: 1;
   }
 
-  /* SPIN ALL BUTTON */
-  .spin-all-wrap {
-    text-align: center;
-    margin: 0.5rem 0 1.5rem;
-  }
+  /* ── SPIN BUTTON ── */
+  .spin-all-wrap { text-align: center; margin-top: 1.25rem; }
 
-  .spin-all-btn {
+  .btn-spin {
     font-family: 'Fredoka One', cursive;
-    font-size: 1.4rem;
-    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    font-size: 1.35rem;
+    background: var(--purple);
     color: var(--white);
     border: none;
     border-radius: 999px;
-    padding: 0.9rem 3rem;
+    padding: 0.85rem 3rem;
     cursor: pointer;
-    transition: opacity 0.2s, transform 0.15s;
-    box-shadow: 0 4px 15px rgba(172,28,161,0.4);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
+    box-shadow: 0 4px 16px rgba(172,28,161,0.35);
+    transition: background 0.2s, transform 0.1s;
   }
+  .btn-spin:hover  { background: var(--purple-dark); }
+  .btn-spin:active { transform: scale(0.97); }
+  .btn-spin:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
-  .spin-all-btn:hover { opacity: 0.9; }
-  .spin-all-btn:active { transform: scale(0.97); }
-  .spin-all-btn:focus-visible {
-    outline: 3px solid var(--yellow);
-    outline-offset: 4px;
-  }
-
-  /* RESULT SECTION */
-  .result-section {
+  /* ── THINK CARD ── */
+  .think-card {
     background: var(--white);
     border-radius: var(--card-radius);
-    padding: 1.5rem 2rem;
-    margin: 1rem 0;
+    padding: 1.5rem 1.75rem;
     box-shadow: var(--shadow);
-    min-height: 100px;
-    position: relative;
-    overflow: hidden;
+    border-left: 6px solid var(--purple);
   }
 
-  .result-section::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--purple), var(--pink), var(--orange), var(--yellow));
-  }
-
-  .result-prompt {
-    font-family: 'Fredoka One', cursive;
-    font-size: 1.2rem;
-    color: var(--purple);
-    margin-bottom: 0.5rem;
-  }
-
-  .result-objects {
+  .objects-display {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -327,238 +244,311 @@
     margin-bottom: 1rem;
   }
 
-  .result-pill {
+  .obj-pill {
     background: var(--bg);
-    border-radius: 12px;
-    padding: 0.5rem 1.1rem;
-    font-weight: 800;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .result-pill-emoji { font-size: 1.4rem; }
-
-  .result-plus {
-    font-family: 'Fredoka One', cursive;
-    font-size: 1.5rem;
-    color: var(--orange);
-  }
-
-  .result-example {
-    font-size: 0.95rem;
-    color: var(--text-mid);
-    line-height: 1.6;
-    background: #fff8e1;
     border-radius: 10px;
-    padding: 0.75rem 1rem;
-    border-left: 4px solid var(--yellow);
-    margin-bottom: 1rem;
-  }
-
-  .result-example strong { color: var(--purple-dark); }
-
-  /* INVENTION LOG */
-  .invention-log {
-    margin: 1.5rem 0;
-  }
-
-  .log-title {
+    padding: 0.45rem 1.1rem;
     font-family: 'Fredoka One', cursive;
-    font-size: 1.3rem;
-    color: var(--text-dark);
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--navy);
   }
 
-  .log-count {
-    background: var(--purple);
-    color: var(--white);
-    font-size: 0.85rem;
-    border-radius: 999px;
-    padding: 0.2rem 0.7rem;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-  }
+  .obj-plus { font-family: 'Fredoka One', cursive; font-size: 1.5rem; color: var(--orange); }
 
-  .log-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
+  .think-card p { font-size: 1rem; line-height: 1.7; color: var(--ink-mid); margin-bottom: 0.6rem; }
+  .think-card p:last-of-type { margin-bottom: 1.1rem; }
 
-  .log-item {
-    background: var(--white);
-    border-radius: 14px;
-    padding: 1rem 1.25rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    position: relative;
-    border-left: 4px solid var(--blue);
-    animation: slideIn 0.3s ease;
-  }
-
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .log-objects {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--purple);
-  }
-
-  .log-invention-input {
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.95rem;
-    border: 2px solid var(--bg);
+  .think-card .example {
+    background: #fff8e1;
+    border-left: 4px solid var(--orange);
     border-radius: 8px;
-    padding: 0.5rem 0.75rem;
-    color: var(--text-dark);
-    background: var(--bg);
-    width: 100%;
-    resize: vertical;
-    min-height: 60px;
-    transition: border-color 0.2s;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    margin-bottom: 1.1rem;
+    font-style: italic;
   }
 
-  .log-invention-input:focus {
-    outline: none;
-    border-color: var(--purple);
-    background: var(--white);
-  }
-
-  .log-invention-input::placeholder {
-    color: #999;
-  }
-
-  /* MILESTONE */
-  .milestone-card {
-    background: linear-gradient(135deg, #2d0a4e 0%, #7a1272 100%);
-    color: var(--white);
-    border-radius: var(--card-radius);
-    padding: 2rem;
-    margin: 1.5rem 0;
-    text-align: center;
-    box-shadow: 0 8px 30px rgba(172,28,161,0.4);
-    display: none;
-    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
-  }
-
-  .milestone-card.visible { display: block; }
-
-  @keyframes popIn {
-    from { opacity: 0; transform: scale(0.9); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-
-  .milestone-title {
-    font-family: 'Fredoka One', cursive;
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .milestone-star {
-    font-size: 2.5rem;
-    margin-bottom: 0.75rem;
-    display: block;
-    animation: spin 3s linear infinite;
-  }
-
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
-
-  .milestone-text {
-    font-size: 1rem;
-    line-height: 1.7;
-    opacity: 0.95;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
-  /* TAKEAWAY CARD */
-  .takeaway-card {
+  /* ── INVENTION CARD ── */
+  .invention-card {
     background: var(--white);
     border-radius: var(--card-radius);
-    padding: 1.5rem 2rem;
-    margin: 1.5rem 0;
+    padding: 1.5rem 1.75rem;
     box-shadow: var(--shadow);
-    border-top: 4px solid var(--green);
+    border-left: 6px solid var(--blue);
   }
 
-  .takeaway-title {
-    font-family: 'Fredoka One', cursive;
-    font-size: 1.25rem;
-    color: var(--green-dark);
-    margin-bottom: 1rem;
+  .invention-card label {
+    display: block;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+    margin-top: 1rem;
   }
+  .invention-card label:first-of-type { margin-top: 0; }
 
-  .takeaway-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+  .field-name {
+    width: 100%;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border: 2px solid var(--bg);
+    border-radius: 10px;
+    padding: 0.55rem 0.85rem;
+    color: var(--ink);
+    background: var(--bg);
+    transition: border-color 0.2s, background 0.2s;
   }
+  .field-name:focus { outline: none; border-color: var(--blue); background: var(--white); }
 
-  .takeaway-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    font-size: 0.97rem;
-    line-height: 1.6;
-    color: var(--text-mid);
-  }
-
-  .takeaway-dot {
-    width: 22px;
-    height: 22px;
-    min-width: 22px;
-    border-radius: 50%;
+  .draw-label-row {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .draw-label { font-weight: 800; font-size: 0.95rem; color: var(--navy); }
+
+  .draw-tools { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+  .color-btn {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+    padding: 0;
+  }
+  .color-btn.active, .color-btn:focus-visible {
+    border-color: var(--ink);
+    transform: scale(1.2);
+    outline: none;
+  }
+
+  .size-btn {
+    background: var(--bg);
+    border: 2px solid transparent;
+    border-radius: 6px;
     font-size: 0.75rem;
     font-weight: 800;
-    color: var(--white);
-    margin-top: 2px;
-  }
-
-  /* SKIP INTRO */
-  .skip-btn {
-    background: none;
-    border: 2px solid var(--purple);
-    color: var(--purple);
-    border-radius: 999px;
-    padding: 0.4rem 1.2rem;
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 700;
+    color: var(--ink-mid);
+    padding: 0.15rem 0.5rem;
     cursor: pointer;
-    margin: 0.5rem auto 0;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .size-btn.active, .size-btn:focus-visible { border-color: var(--blue); background: var(--white); outline: none; }
+
+  .clear-btn {
+    background: none;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #777;
+    padding: 0.15rem 0.6rem;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .clear-btn:hover { border-color: #f66; color: #f66; }
+  .clear-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+  canvas.draw-canvas {
     display: block;
-    transition: background 0.2s, color 0.2s;
+    width: 100%;
+    height: 280px;
+    border-radius: 10px;
+    background: #fafafa;
+    border: 2px solid var(--bg);
+    cursor: crosshair;
+    touch-action: none;
+  }
+  canvas.draw-canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  /* ── BUTTON ROW ── */
+  .btn-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.1rem; }
+
+  .btn-next {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 999px;
+    padding: 0.7rem 2.2rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 3px 12px rgba(20,121,209,0.3);
+  }
+  .btn-next:hover  { background: var(--blue-dark); }
+  .btn-next:active { transform: scale(0.97); }
+  .btn-next:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+  .btn-save {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    background: var(--orange);
+    color: var(--ink);
+    border: none;
+    border-radius: 999px;
+    padding: 0.7rem 2.2rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 3px 12px rgba(255,163,42,0.35);
+  }
+  .btn-save:hover  { background: var(--orange-dark); color: var(--white); }
+  .btn-save:active { transform: scale(0.97); }
+  .btn-save:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+
+  /* ── AGAIN ── */
+  .again-card {
+    background: var(--white);
+    border-radius: var(--card-radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+    border-top: 5px solid var(--green);
+  }
+  .again-card h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    color: var(--purple);
+    margin-bottom: 0.6rem;
+  }
+  .again-card p { font-size: 1rem; line-height: 1.7; color: var(--ink-mid); max-width: 520px; margin: 0 auto 1.1rem; }
+
+  .btn-again {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    background: var(--green-dark);
+    color: var(--white);
+    border: none;
+    border-radius: 999px;
+    padding: 0.75rem 2.5rem;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(77,122,4,0.3);
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-again:hover  { background: #3a5c03; }
+  .btn-again:active { transform: scale(0.97); }
+  .btn-again:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+  /* ── TAKEAWAY ── */
+  .takeaway {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: var(--card-radius);
+    padding: 1.75rem;
+    margin-top: 1.5rem;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  .takeaway.visible { display: block; }
+  .takeaway h2 { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: #ffa32a; margin-bottom: 1rem; }
+  .takeaway p  { font-size: 0.97rem; line-height: 1.75; color: #d6dcf0; }
+
+  /* ── SAVE MODAL ── */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,43,110,0.55);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: var(--card-radius);
+    padding: 1.75rem;
+    max-width: 560px;
+    width: 100%;
+    box-shadow: 0 8px 40px rgba(13,43,110,0.25);
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
   }
 
-  .skip-btn:hover {
+  .modal h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--purple);
+    margin-bottom: 0.25rem;
+  }
+
+  .modal-sub {
+    font-size: 0.9rem;
+    color: var(--ink-mid);
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+  }
+
+  #save-preview {
+    width: 100%;
+    border-radius: 12px;
+    border: 2px solid var(--bg);
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+
+  .modal-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+  .btn-download {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
     background: var(--purple);
     color: var(--white);
+    border: none;
+    border-radius: 999px;
+    padding: 0.65rem 1.8rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    box-shadow: 0 3px 10px rgba(172,28,161,0.3);
+    text-decoration: none;
+    display: inline-block;
   }
+  .btn-download:hover { background: var(--purple-dark); }
+  .btn-download:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
-  .skip-btn:focus-visible {
-    outline: 3px solid var(--yellow);
-    outline-offset: 3px;
+  .btn-close-modal {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    background: none;
+    color: var(--ink-mid);
+    border: 2px solid #ddd;
+    border-radius: 999px;
+    padding: 0.65rem 1.8rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
   }
+  .btn-close-modal:hover { border-color: #aaa; }
+  .btn-close-modal:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
-  /* CONFETTI CANVAS */
+  .modal-close-x {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+  }
+  .modal-close-x:hover { color: var(--ink); }
+  .modal-close-x:focus-visible { outline: 2px solid var(--orange); }
+
+  /* ── CONFETTI ── */
   #confetti-canvas {
     position: fixed;
     top: 0; left: 0;
@@ -566,212 +556,156 @@
     pointer-events: none;
     z-index: 999;
   }
-
-  /* PROGRESS BAR */
-  .progress-wrap {
-    background: var(--bg);
-    border-radius: 999px;
-    height: 10px;
-    margin: 1rem 0;
-    overflow: hidden;
-  }
-
-  .progress-bar {
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--purple), var(--pink));
-    transition: width 0.5s ease;
-    width: 0%;
-  }
-
-  .progress-label {
-    font-size: 0.85rem;
-    color: var(--text-mid);
-    font-weight: 700;
-    margin-bottom: 0.25rem;
-  }
-
-  /* FOOTER */
-  footer {
-    text-align: center;
-    padding: 2rem 1rem;
-    font-size: 0.85rem;
-    color: #888;
-    font-weight: 600;
-  }
 </style>
 </head>
 <body>
 
 <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-<main class="page" role="main">
-  <h2 class="sr-only">The Connection Machine — an interactive creativity game where you combine two random objects to invent something new.</h2>
+<!-- SAVE MODAL -->
+<div class="modal-backdrop" id="save-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="modal-close-x" id="modal-close-x" aria-label="Close">✕</button>
+    <h2 id="modal-title">Save your invention!</h2>
+    <p class="modal-sub">Here's your invention card. Download it as an image to keep or share with someone.</p>
+    <canvas id="save-preview" aria-label="Preview of your invention card"></canvas>
+    <div class="modal-btns">
+      <a class="btn-download" id="btn-download" download="my-invention.png" href="#">Download image</a>
+      <button class="btn-close-modal" id="modal-close-btn">Close</button>
+    </div>
+  </div>
+</div>
 
-  <header class="header">
-    <div class="header-badge" aria-hidden="true">Creative Thinking Game</div>
-    <h1>The Connection Machine</h1>
-    <p class="subtitle">Highly creative people make unexpected connections. Train your brain to combine anything — and watch breakthroughs happen!</p>
+<main class="page">
+  <h2 class="sr-only">Build Up — a creative game where you spin two objects, then invent something that combines them.</h2>
+
+  <header>
+    <h1>Build Up</h1>
+    <p class="tagline">Train your brain to make creative connections.</p>
   </header>
 
-  <div class="intro-card" role="region" aria-label="How creativity works">
-    <p><strong>Here's the secret about creativity:</strong> It's not magic. Highly creative people simply make connections between things that <em>seem</em> unrelated. They combine ideas in surprising ways that lead them to breakthroughs — and so can you!</p>
-    <p style="margin-top:0.75rem;">Spin the spinners. Take the two objects you get and imagine combining them into something new. A mailbox and a hammer? Maybe a <strong>hammer that stores nails inside the handle!</strong> There are no rules — just let the inspiration flow.</p>
+  <div class="intro" role="region" aria-label="About this game">
+    <p>Highly creative people make connections between things that seem unrelated. They combine ideas in surprising ways that lead them to breakthroughs. You can train your brain to be better at connection-making.</p>
+    <p>Let's try it.</p>
   </div>
 
-  <!-- SPINNERS -->
-  <section aria-label="Spinners" id="spinner-section">
-    <div class="spinners-section">
+  <!-- STEP 1: SPIN -->
+  <section class="step active" id="step-spin" aria-labelledby="step-spin-title">
+    <div class="step-header">
+      <span class="step-num" aria-hidden="true">Step 1</span>
+      <span class="step-title" id="step-spin-title">Spin the spinners.</span>
+    </div>
+
+    <div class="spinners-row">
 
       <div class="spinner-card" id="card-a">
-        <div class="spinner-label" aria-hidden="true">Object One</div>
-        <div class="drum-wrapper" role="img" aria-live="polite" aria-label="Spinner A" id="drum-a-aria">
-          <div class="drum-track" id="drum-a">
+        <div class="drum-row">
+          <div class="tri tri-left" aria-hidden="true"></div>
+          <div class="drum-wrap" id="drum-a-wrap" role="img" aria-live="polite" aria-label="Spinner one — not yet spun">
+            <div class="drum-track" id="drum-a"></div>
           </div>
-          <div class="drum-line" aria-hidden="true"></div>
+          <div class="tri tri-right" aria-hidden="true"></div>
         </div>
-        <button class="spin-btn" id="spin-a-btn" aria-label="Spin object one">Spin!</button>
       </div>
 
-      <div class="plus-connector" aria-hidden="true">+</div>
+      <div class="plus-sign" aria-hidden="true">+</div>
 
       <div class="spinner-card" id="card-b">
-        <div class="spinner-label" aria-hidden="true">Object Two</div>
-        <div class="drum-wrapper" role="img" aria-live="polite" aria-label="Spinner B" id="drum-b-aria">
-          <div class="drum-track" id="drum-b">
+        <div class="drum-row">
+          <div class="tri tri-left" aria-hidden="true"></div>
+          <div class="drum-wrap" id="drum-b-wrap" role="img" aria-live="polite" aria-label="Spinner two — not yet spun">
+            <div class="drum-track" id="drum-b"></div>
           </div>
-          <div class="drum-line" aria-hidden="true"></div>
+          <div class="tri tri-right" aria-hidden="true"></div>
         </div>
-        <button class="spin-btn" id="spin-b-btn" aria-label="Spin object two">Spin!</button>
       </div>
 
     </div>
 
     <div class="spin-all-wrap">
-      <button class="spin-all-btn" id="spin-all-btn" aria-label="Spin both spinners at once">
-        ✦ Spin Both! ✦
-      </button>
+      <button class="btn-spin" id="spin-btn" aria-label="Spin both spinners">Spin!</button>
     </div>
   </section>
 
-  <!-- RESULT -->
-  <section class="result-section" id="result-section" aria-live="polite" aria-label="Current combination result">
-    <p style="text-align:center; color:#bbb; font-size:1rem; font-weight:700;">Spin to reveal your two objects!</p>
-  </section>
-
-  <!-- INVENTION LOG -->
-  <section class="invention-log" aria-label="Your inventions log">
-    <div class="log-title">
-      <span>Your Inventions</span>
-      <span class="log-count" id="log-count" aria-live="polite">0 / 3</span>
+  <!-- STEP 2: THINK -->
+  <section class="step" id="step-think" aria-labelledby="step-think-title">
+    <div class="step-header">
+      <span class="step-num" aria-hidden="true">Step 2</span>
+      <span class="step-title" id="step-think-title">Now take the two objects and imagine combining them into something new.</span>
     </div>
 
-    <div class="progress-label" id="progress-label">Collect 3 inventions to unlock the final challenge!</div>
-    <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="progress-bar-wrap" aria-label="Inventions progress">
-      <div class="progress-bar" id="progress-bar"></div>
+    <div class="think-card">
+      <div class="objects-display" id="objects-display" aria-label="Your two objects" aria-live="polite"></div>
+      <p>Perhaps a mailbox and a hammer combine to make a hammer that stores nails inside it. There are no rules — just let the inspiration flow!</p>
+      <div class="example" id="think-example" aria-live="polite"></div>
+      <button class="btn-next" id="btn-to-invent" aria-label="I have an idea — move to the invention step">I have an idea! →</button>
     </div>
-
-    <ul class="log-list" id="log-list" aria-label="List of your inventions"></ul>
   </section>
 
-  <!-- MILESTONE -->
-  <div class="milestone-card" id="milestone-card" role="region" aria-label="Congratulations! You are an inventor." aria-live="assertive">
-    <span class="milestone-star" aria-hidden="true">✦</span>
-    <div class="milestone-title">You Are an Inventor!</div>
-    <p class="milestone-text">
-      Look at those three inventions! Pick your favourite one. Write about it — how does it work? Who would use it? Then sketch a prototype. You've just done what all the great inventors do: <strong>make unexpected connections.</strong>
-      <br><br>
-      Now go make connections in everyday life too — add a surprise ingredient to a recipe, combine a chore with something you love, or think about how something totally unrelated might solve a problem you've been stuck on. Your brain is wired for this! 🧠✨
-    </p>
-  </div>
+  <!-- STEP 3: INVENT -->
+  <section class="step" id="step-invent" aria-labelledby="step-invent-title">
+    <div class="step-header">
+      <span class="step-num" aria-hidden="true">Step 3</span>
+      <span class="step-title" id="step-invent-title">Name it and draw a prototype.</span>
+    </div>
 
-  <!-- TAKEAWAYS -->
-  <div class="takeaway-card" id="takeaway-card" role="region" aria-label="Real-world creative connection ideas" style="display:none;">
-    <div class="takeaway-title">Try making connections in real life!</div>
-    <ul class="takeaway-list" aria-label="Ideas for everyday creative connections">
-      <li>
-        <span class="takeaway-dot" style="background:var(--purple);" aria-hidden="true">1</span>
-        <span>Add an unexpected ingredient you wouldn't expect to your favourite meal — flavour combinations that sound wrong sometimes taste incredible.</span>
-      </li>
-      <li>
-        <span class="takeaway-dot" style="background:var(--blue);" aria-hidden="true">2</span>
-        <span>Combine something you <em>have</em> to do with something you <em>like</em> to do — that friction disappears when you remix your motivation.</span>
-      </li>
-      <li>
-        <span class="takeaway-dot" style="background:var(--pink);" aria-hidden="true">3</span>
-        <span>Got a problem you're stuck on? Ask: "What would a <em>gardener / chef / architect</em> do here?" Borrow thinking from totally unrelated fields.</span>
-      </li>
-      <li>
-        <span class="takeaway-dot" style="background:var(--green-dark);" aria-hidden="true">4</span>
-        <span>Keep spinning! Every combination is a workout for your connection-making brain — and the more you practice, the more creative you become.</span>
-      </li>
-    </ul>
-  </div>
+    <div class="invention-card">
+      <label for="inv-name">What's your invention called?</label>
+      <input type="text" class="field-name" id="inv-name" placeholder="Give it a name..." autocomplete="off" aria-label="Name your invention">
+
+      <div class="draw-label-row">
+        <span class="draw-label">Draw your prototype:</span>
+        <div class="draw-tools" role="group" aria-label="Drawing tools">
+          <button class="color-btn active" data-color="#0c1a4a" style="background:#0c1a4a;" aria-label="Dark blue pen" aria-pressed="true"></button>
+          <button class="color-btn" data-color="#ac1ca1" style="background:#ac1ca1;" aria-label="Purple pen" aria-pressed="false"></button>
+          <button class="color-btn" data-color="#1479d1" style="background:#1479d1;" aria-label="Blue pen" aria-pressed="false"></button>
+          <button class="color-btn" data-color="#ffa32a" style="background:#ffa32a;" aria-label="Orange pen" aria-pressed="false"></button>
+          <button class="color-btn" data-color="#89d808" style="background:#89d808;" aria-label="Green pen" aria-pressed="false"></button>
+          <button class="size-btn active" data-size="3" aria-label="Small brush" aria-pressed="true">S</button>
+          <button class="size-btn" data-size="7" aria-label="Medium brush" aria-pressed="false">M</button>
+          <button class="size-btn" data-size="14" aria-label="Large brush" aria-pressed="false">L</button>
+          <button class="clear-btn" id="clear-canvas" aria-label="Clear drawing">Clear</button>
+        </div>
+      </div>
+
+      <canvas class="draw-canvas" id="draw-canvas" width="800" height="560" tabindex="0" role="img" aria-label="Drawing canvas for your prototype"></canvas>
+
+      <div class="btn-row">
+        <button class="btn-next" id="btn-to-again" aria-label="Finish this invention and celebrate">Done! →</button>
+        <button class="btn-save" id="btn-save" aria-label="Save your invention as an image to share">Save &amp; share</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: AGAIN -->
+  <section class="step" id="step-again" aria-labelledby="step-again-title">
+    <div class="again-card">
+      <h2 id="step-again-title">You are an inventor!</h2>
+      <p>Try it again. And again!</p>
+      <button class="btn-again" id="btn-again" aria-label="Spin again for a new combination">Spin again!</button>
+    </div>
+
+    <div class="takeaway" id="takeaway" role="region" aria-label="Making connections in everyday life">
+      <h2>Now go make some connections!</h2>
+      <p>You can make connections in your everyday life. Add a new ingredient you wouldn't expect to your favorite meal. Combine something you have to do with something you like to do to help stir up your motivation. Think about how something completely unrelated might help you solve a problem you've been having.</p>
+    </div>
+  </section>
 
 </main>
 
-<footer>
-  <p>The Connection Machine &mdash; A creative thinking game</p>
-</footer>
-
 <script>
-const ITEMS = [
-  { emoji: "🔑", name: "Key" },
-  { emoji: "🪣", name: "Bucket" },
-  { emoji: "📚", name: "Books" },
-  { emoji: "🕯️", name: "Candle" },
-  { emoji: "🧲", name: "Magnet" },
-  { emoji: "☂️", name: "Umbrella" },
-  { emoji: "🧲", name: "Magnet" },
-  { emoji: "🪞", name: "Mirror" },
-  { emoji: "⏰", name: "Alarm Clock" },
-  { emoji: "🎈", name: "Balloon" },
-  { emoji: "🔦", name: "Flashlight" },
-  { emoji: "🧺", name: "Laundry Basket" },
-  { emoji: "🪴", name: "Plant" },
-  { emoji: "🎩", name: "Top Hat" },
-  { emoji: "🧸", name: "Stuffed Bear" },
-  { emoji: "🪁", name: "Slingshot" },
-  { emoji: "🎻", name: "Violin" },
-  { emoji: "🛁", name: "Bathtub" },
-  { emoji: "🧪", name: "Test Tube" },
-  { emoji: "🌂", name: "Parasol" },
-  { emoji: "🗓️", name: "Calendar" },
-  { emoji: "🧶", name: "Yarn Ball" },
-  { emoji: "🪤", name: "Mousetrap" },
-  { emoji: "🧭", name: "Compass" },
-  { emoji: "🪜", name: "Ladder" },
-  { emoji: "🎭", name: "Theater Masks" },
-  { emoji: "📡", name: "Satellite Dish" },
-  { emoji: "🧲", name: "Horseshoe Magnet" },
-  { emoji: "🎑", name: "Wind Chime" },
-  { emoji: "🪃", name: "Boomerang" },
-  { emoji: "🔭", name: "Telescope" },
-  { emoji: "🪚", name: "Saw" },
-  { emoji: "🧲", name: "Bar Magnet" },
-  { emoji: "🪬", name: "Evil Eye Charm" },
-  { emoji: "🎐", name: "Carp Streamers" },
-  { emoji: "🏮", name: "Paper Lantern" },
-  { emoji: "🪝", name: "Hook" },
-  { emoji: "🧲", name: "Fridge Magnet" },
-  { emoji: "🎋", name: "Bamboo Stalk" },
-  { emoji: "🪆", name: "Nesting Doll" },
-  { emoji: "🔔", name: "Bell" },
-  { emoji: "🧲", name: "Electromagnet" },
-  { emoji: "🎪", name: "Circus Tent" },
-  { emoji: "🪄", name: "Magic Wand" },
-  { emoji: "🎠", name: "Carousel" },
+const OBJECTS = [
+  "Alarm Clock","Backpack","Balloon","Bicycle","Birdhouse","Blanket","Book",
+  "Broom","Bucket","Button","Calendar","Camera","Candle","Chair","Compass",
+  "Doorbell","Flashlight","Fork","Garden Hose","Glasses","Globe","Hammer",
+  "Headphones","Jar","Key","Kite","Ladder","Lamp","Laundry Basket","Mailbox",
+  "Map","Mirror","Mittens","Mug","Pencil","Phone","Piano","Pillow","Pot",
+  "Rocking Chair","Rubber Band","Ruler","Scissors","Shovel","Skateboard",
+  "Soap","Sock","Sponge","Stapler","Straw","Telescope","Thermometer",
+  "Toothbrush","Umbrella","Wallet","Watering Can","Wheelbarrow","Whistle",
+  "Yarn","Zipper"
 ];
 
-// de-duplicate by name
-const seen = new Set();
-const OBJECTS = ITEMS.filter(i => {
-  if (seen.has(i.name)) return false;
-  seen.add(i.name);
-  return true;
-});
-
-// Shuffle
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -781,317 +715,410 @@ function shuffle(arr) {
   return a;
 }
 
-// State
-let currentA = null;
-let currentB = null;
-let spinningA = false;
-let spinningB = false;
-let inventions = [];
+const ITEM_H = 80;
 
-// DOM refs
-const drumA = document.getElementById('drum-a');
-const drumB = document.getElementById('drum-b');
-const spinABtn = document.getElementById('spin-a-btn');
-const spinBBtn = document.getElementById('spin-b-btn');
-const spinAllBtn = document.getElementById('spin-all-btn');
-const resultSection = document.getElementById('result-section');
-const logList = document.getElementById('log-list');
-const logCount = document.getElementById('log-count');
-const progressBar = document.getElementById('progress-bar');
-const progressBarWrap = document.getElementById('progress-bar-wrap');
-const progressLabel = document.getElementById('progress-label');
-const milestoneCard = document.getElementById('milestone-card');
-const takeawayCard = document.getElementById('takeaway-card');
-
-// Build drum items
-function buildDrum(drumEl) {
+function buildDrum(el) {
   const items = shuffle(OBJECTS).slice(0, 20);
-  drumEl.innerHTML = '';
-  items.forEach(obj => {
+  el.innerHTML = '';
+  items.forEach(name => {
     const div = document.createElement('div');
     div.className = 'drum-item';
-    div.innerHTML = `<span class="drum-emoji" aria-hidden="true">${obj.emoji}</span><span class="drum-text">${obj.name}</span>`;
-    drumEl.appendChild(div);
+    const span = document.createElement('span');
+    span.className = 'drum-word';
+    span.textContent = name;
+    div.appendChild(span);
+    el.appendChild(div);
   });
-  // reset position
-  drumEl.style.transition = 'none';
-  drumEl.style.top = '0px';
+  el.style.transition = 'none';
+  el.style.top = '0px';
   return items;
 }
 
+const drumA = document.getElementById('drum-a');
+const drumB = document.getElementById('drum-b');
 let itemsA = buildDrum(drumA);
 let itemsB = buildDrum(drumB);
+let currentA = null;
+let currentB = null;
+let isSpinning = false;
+let spinsDone = 0;
 
-function spinDrum(drumEl, items, onDone, label) {
-  const totalItems = items.length;
-  const ITEM_HEIGHT = 120;
-  const spinCount = 3 + Math.floor(Math.random() * 3); // 3-5 full rotations
-  const targetIndex = Math.floor(Math.random() * totalItems);
+function spinDrum(drumEl, items, onDone) {
+  const total = items.length;
+  const targetIdx = Math.floor(Math.random() * total);
+  const spins = 3 + Math.floor(Math.random() * 3);
+  const dist = spins * total * ITEM_H + targetIdx * ITEM_H;
+  const duration = 1800 + Math.random() * 500;
+  const start = performance.now();
 
-  // Position drum so we can scroll to target
-  // We'll spin it quickly then land on target
   drumEl.style.transition = 'none';
   drumEl.style.top = '0px';
 
-  let currentPos = 0;
-  const totalDistance = spinCount * totalItems * ITEM_HEIGHT + targetIndex * ITEM_HEIGHT;
-  const duration = 2000 + Math.random() * 600;
-  const start = performance.now();
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
 
-  // Ease out cubic
-  function easeOut(t) {
-    return 1 - Math.pow(1 - t, 3);
-  }
-
-  // We'll use modular positioning - the drum wraps
-  // Since we have finite items, we'll just animate pos and wrap index
   function frame(now) {
-    const elapsed = now - start;
-    const progress = Math.min(elapsed / duration, 1);
-    const eased = easeOut(progress);
-    const pos = eased * totalDistance;
-    const wrappedPos = pos % (totalItems * ITEM_HEIGHT);
-    drumEl.style.top = `-${wrappedPos}px`;
-
-    if (progress < 1) {
+    const t = Math.min((now - start) / duration, 1);
+    const pos = ease(t) * dist;
+    drumEl.style.top = `-${pos % (total * ITEM_H)}px`;
+    if (t < 1) {
       requestAnimationFrame(frame);
     } else {
-      // Snap to final
-      drumEl.style.transition = 'top 0.15s ease-out';
-      drumEl.style.top = `-${targetIndex * ITEM_HEIGHT}px`;
-      setTimeout(() => {
-        onDone(items[targetIndex]);
-      }, 180);
+      drumEl.style.top = `-${targetIdx * ITEM_H}px`;
+      setTimeout(() => onDone(items[targetIdx]), 150);
     }
   }
-
   requestAnimationFrame(frame);
 }
 
-function setDisabled(disabled) {
-  spinABtn.disabled = disabled;
-  spinBBtn.disabled = disabled;
-  spinAllBtn.disabled = disabled;
-}
+const spinBtn = document.getElementById('spin-btn');
+spinBtn.addEventListener('click', doSpin);
+spinBtn.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doSpin(); }
+});
 
-function doSpinA() {
-  if (spinningA) return;
-  spinningA = true;
-  setDisabled(true);
-  document.getElementById('card-a').className = 'spinner-card spinning';
+function doSpin() {
+  if (isSpinning) return;
+  isSpinning = true;
+  currentA = null; currentB = null;
+
+  // Collapse downstream steps if re-spinning
+  ['step-think','step-invent','step-again'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+
   itemsA = buildDrum(drumA);
-  currentA = null;
+  itemsB = buildDrum(drumB);
 
-  spinDrum(drumA, itemsA, (item) => {
+  document.getElementById('card-a').className = 'spinner-card spinning';
+  document.getElementById('card-b').className = 'spinner-card spinning';
+
+  let doneCount = 0;
+
+  spinDrum(drumA, itemsA, item => {
     currentA = item;
     document.getElementById('card-a').className = 'spinner-card revealed';
-    document.getElementById('drum-a-aria').setAttribute('aria-label', `Spinner A: ${item.name}`);
-    spinningA = false;
-    if (!spinningB) {
-      setDisabled(false);
-      updateResult();
-    }
+    document.getElementById('drum-a-wrap').setAttribute('aria-label', 'Spinner one: ' + item);
+    doneCount++;
+    if (doneCount === 2) onBothDone();
   });
-}
 
-function doSpinB() {
-  if (spinningB) return;
-  spinningB = true;
-  setDisabled(true);
-  document.getElementById('card-b').className = 'spinner-card spinning';
-  itemsB = buildDrum(drumB);
-  currentB = null;
-
-  spinDrum(drumB, itemsB, (item) => {
+  spinDrum(drumB, itemsB, item => {
     currentB = item;
     document.getElementById('card-b').className = 'spinner-card revealed';
-    document.getElementById('drum-b-aria').setAttribute('aria-label', `Spinner B: ${item.name}`);
-    spinningB = false;
-    if (!spinningA) {
-      setDisabled(false);
-      updateResult();
-    }
+    document.getElementById('drum-b-wrap').setAttribute('aria-label', 'Spinner two: ' + item);
+    doneCount++;
+    if (doneCount === 2) onBothDone();
   });
 }
 
-spinABtn.addEventListener('click', doSpinA);
-spinBBtn.addEventListener('click', doSpinB);
-spinAllBtn.addEventListener('click', () => { doSpinA(); doSpinB(); });
-
-// Keyboard nav
-spinABtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doSpinA(); }});
-spinBBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doSpinB(); }});
-spinAllBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doSpinA(); doSpinB(); }});
-
-function getExample(a, b) {
-  const examples = [
-    `Imagine a ${a.name} that can ${b.name.toLowerCase()} — what problem would that solve?`,
-    `What if your ${b.name.toLowerCase()} had the power of a ${a.name.toLowerCase()}?`,
-    `A ${a.name.toLowerCase()} + ${b.name.toLowerCase()} could combine into something totally new. What would you call it?`,
-    `Could a ${a.name.toLowerCase()} work better if it used the principles of a ${b.name.toLowerCase()}?`,
-    `What would a ${a.name.toLowerCase()}/${b.name.toLowerCase()} hybrid do that neither can do alone?`,
-  ];
-  return examples[Math.floor(Math.random() * examples.length)];
-}
-
-function updateResult() {
-  if (!currentA && !currentB) return;
-
-  let html = '';
-
-  if (currentA && currentB) {
-    const example = getExample(currentA, currentB);
-    html = `
-      <div class="result-prompt">You got: combine these into something new!</div>
-      <div class="result-objects" aria-label="Your two objects: ${currentA.name} and ${currentB.name}">
-        <span class="result-pill"><span class="result-pill-emoji" aria-hidden="true">${currentA.emoji}</span> ${currentA.name}</span>
-        <span class="result-plus" aria-hidden="true">+</span>
-        <span class="result-pill"><span class="result-pill-emoji" aria-hidden="true">${currentB.emoji}</span> ${currentB.name}</span>
-      </div>
-      <div class="result-example"><strong>Inspiration spark:</strong> ${example}</div>
-      <button class="spin-btn" id="add-invention-btn" style="background:var(--green-dark); font-size:1rem;" aria-label="Add this combination to your invention log">
-        ✓ Add to my inventions!
-      </button>
-    `;
-  } else if (currentA) {
-    html = `<div class="result-prompt">Got <strong>${currentA.emoji} ${currentA.name}</strong> — now spin Object Two!</div>`;
-  } else if (currentB) {
-    html = `<div class="result-prompt">Got <strong>${currentB.emoji} ${currentB.name}</strong> — now spin Object One!</div>`;
-  }
-
-  resultSection.innerHTML = html;
-
-  const addBtn = document.getElementById('add-invention-btn');
-  if (addBtn) {
-    addBtn.addEventListener('click', addInvention);
-    addBtn.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); addInvention(); }
-    });
+function onBothDone() {
+  isSpinning = false;
+  spinsDone++;
+  showStep('step-think');
+  populateThink();
+  if (spinsDone === 1) {
+    document.getElementById('takeaway').classList.add('visible');
   }
 }
 
-function addInvention() {
-  if (!currentA || !currentB) return;
-  if (inventions.length >= 5) return; // cap
-
-  const inv = { a: currentA, b: currentB, id: Date.now() };
-  inventions.push(inv);
-  renderLog();
-  updateProgress();
-
-  // clear result prompt
-  resultSection.innerHTML = `
-    <div class="result-prompt" style="color:var(--green-dark);">✓ Added! Spin again for another invention.</div>
+function populateThink() {
+  const display = document.getElementById('objects-display');
+  display.innerHTML = `
+    <span class="obj-pill" aria-label="${currentA}">${currentA}</span>
+    <span class="obj-plus" aria-hidden="true">+</span>
+    <span class="obj-pill" aria-label="${currentB}">${currentB}</span>
   `;
+  display.setAttribute('aria-label', `Your two objects: ${currentA} and ${currentB}`);
 
-  // Reset current pair so they can spin again
-  currentA = null;
-  currentB = null;
+  const examples = [
+    `What if your ${currentB.toLowerCase()} could do something a ${currentA.toLowerCase()} does?`,
+    `Could a ${currentA.toLowerCase()} and a ${currentB.toLowerCase()} team up to solve a problem?`,
+    `What would you call a ${currentA.toLowerCase()}–${currentB.toLowerCase()} mashup? What would it do?`,
+    `Imagine the ${currentA.toLowerCase()} had a feature borrowed from the ${currentB.toLowerCase()}.`,
+    `What kind of person would love a ${currentA.toLowerCase()} that worked like a ${currentB.toLowerCase()}?`,
+  ];
+  document.getElementById('think-example').textContent =
+    examples[Math.floor(Math.random() * examples.length)];
+}
+
+function showStep(id) {
+  document.getElementById(id).classList.add('active');
+  setTimeout(() => {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+}
+
+document.getElementById('btn-to-invent').addEventListener('click', () => {
+  showStep('step-invent');
+  document.getElementById('inv-name').value = '';
+  clearCanvas();
+});
+
+document.getElementById('btn-to-again').addEventListener('click', () => {
+  showStep('step-again');
+  launchConfetti();
+});
+
+document.getElementById('btn-again').addEventListener('click', () => {
+  ['step-think','step-invent','step-again'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
   document.getElementById('card-a').className = 'spinner-card';
   document.getElementById('card-b').className = 'spinner-card';
+  document.getElementById('step-spin').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
-  if (inventions.length === 3) {
-    setTimeout(triggerMilestone, 300);
+// ── DRAWING ──
+const drawCanvas = document.getElementById('draw-canvas');
+const dctx = drawCanvas.getContext('2d');
+let drawing = false;
+let penColor = '#0c1a4a';
+let penSize = 3;
+let lastX = 0, lastY = 0;
+
+function getPos(e) {
+  const rect = drawCanvas.getBoundingClientRect();
+  const scaleX = drawCanvas.width / rect.width;
+  const scaleY = drawCanvas.height / rect.height;
+  if (e.touches) {
+    return {
+      x: (e.touches[0].clientX - rect.left) * scaleX,
+      y: (e.touches[0].clientY - rect.top) * scaleY,
+    };
   }
+  return {
+    x: (e.clientX - rect.left) * scaleX,
+    y: (e.clientY - rect.top) * scaleY,
+  };
 }
 
-function renderLog() {
-  logList.innerHTML = '';
-  inventions.forEach((inv, i) => {
-    const li = document.createElement('li');
-    li.className = 'log-item';
-    li.setAttribute('aria-label', `Invention ${i+1}: ${inv.a.name} plus ${inv.b.name}`);
-    li.innerHTML = `
-      <div class="log-objects">${inv.a.emoji} ${inv.a.name} + ${inv.b.emoji} ${inv.b.name}</div>
-      <label for="inv-${inv.id}" class="sr-only">Describe your invention: ${inv.a.name} + ${inv.b.name}</label>
-      <textarea
-        class="log-invention-input"
-        id="inv-${inv.id}"
-        placeholder="Describe your invention here — what does it do? What would you call it?"
-        aria-label="Describe your invention combining ${inv.a.name} and ${inv.b.name}"
-      ></textarea>
-    `;
-    logList.appendChild(li);
+drawCanvas.addEventListener('pointerdown', e => {
+  drawing = true;
+  const p = getPos(e);
+  lastX = p.x; lastY = p.y;
+  dctx.beginPath();
+  dctx.arc(lastX, lastY, penSize / 2, 0, Math.PI * 2);
+  dctx.fillStyle = penColor;
+  dctx.fill();
+  drawCanvas.setPointerCapture(e.pointerId);
+});
+
+drawCanvas.addEventListener('pointermove', e => {
+  if (!drawing) return;
+  const p = getPos(e);
+  dctx.beginPath();
+  dctx.moveTo(lastX, lastY);
+  dctx.lineTo(p.x, p.y);
+  dctx.strokeStyle = penColor;
+  dctx.lineWidth = penSize;
+  dctx.lineCap = 'round';
+  dctx.lineJoin = 'round';
+  dctx.stroke();
+  lastX = p.x; lastY = p.y;
+});
+
+drawCanvas.addEventListener('pointerup', () => { drawing = false; });
+drawCanvas.addEventListener('pointerleave', () => { drawing = false; });
+
+function clearCanvas() {
+  dctx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+}
+
+document.getElementById('clear-canvas').addEventListener('click', clearCanvas);
+
+document.querySelectorAll('.color-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    penColor = btn.dataset.color;
+    document.querySelectorAll('.color-btn').forEach(b => {
+      b.classList.remove('active'); b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
   });
+});
+
+document.querySelectorAll('.size-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    penSize = parseInt(btn.dataset.size);
+    document.querySelectorAll('.size-btn').forEach(b => {
+      b.classList.remove('active'); b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
+  });
+});
+
+// ── SAVE & SHARE ──
+document.getElementById('btn-save').addEventListener('click', openSaveModal);
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
 }
 
-function updateProgress() {
-  const pct = Math.min((inventions.length / 3) * 100, 100);
-  progressBar.style.width = pct + '%';
-  progressBarWrap.setAttribute('aria-valuenow', inventions.length);
-  logCount.textContent = inventions.length + ' / 3';
+function openSaveModal() {
+  const invName = document.getElementById('inv-name').value.trim() || 'My Invention';
+  const objA = currentA || '?';
+  const objB = currentB || '?';
 
-  if (inventions.length >= 3) {
-    progressLabel.textContent = "You've got 3 inventions! You are an inventor!";
-  } else {
-    progressLabel.textContent = `${3 - inventions.length} more to go! Keep spinning!`;
-  }
+  const W = 800, H = 580;
+  const previewCanvas = document.getElementById('save-preview');
+  previewCanvas.width = W;
+  previewCanvas.height = H;
+  const pctx = previewCanvas.getContext('2d');
+
+  // White background
+  pctx.fillStyle = '#ffffff';
+  pctx.fillRect(0, 0, W, H);
+
+  // Coloured top bar
+  const grad = pctx.createLinearGradient(0, 0, W, 0);
+  grad.addColorStop(0,   '#ac1ca1');
+  grad.addColorStop(0.35,'#1479d1');
+  grad.addColorStop(0.7, '#ffa32a');
+  grad.addColorStop(1,   '#89d808');
+  pctx.fillStyle = grad;
+  pctx.fillRect(0, 0, W, 10);
+
+  // "Build Up" label
+  pctx.fillStyle = '#ac1ca1';
+  pctx.font = '700 24px "Fredoka One", "Arial Black", sans-serif';
+  pctx.textAlign = 'left';
+  pctx.fillText('Build Up', 36, 56);
+
+  // Object pills
+  const pillH = 44, pillY = 68;
+
+  // Pill A
+  pctx.fillStyle = '#ebecf4';
+  roundRect(pctx, 36, pillY, 200, pillH, 10);
+  pctx.fill();
+  pctx.fillStyle = '#0c1a4a';
+  pctx.font = '700 20px "Fredoka One", "Arial Black", sans-serif';
+  pctx.textAlign = 'center';
+  pctx.fillText(objA, 136, pillY + 28);
+
+  // Plus
+  pctx.fillStyle = '#ffa32a';
+  pctx.font = '700 28px "Fredoka One", "Arial Black", sans-serif';
+  pctx.fillText('+', 262, pillY + 30);
+
+  // Pill B
+  pctx.fillStyle = '#ebecf4';
+  roundRect(pctx, 282, pillY, 200, pillH, 10);
+  pctx.fill();
+  pctx.fillStyle = '#0c1a4a';
+  pctx.font = '700 20px "Fredoka One", "Arial Black", sans-serif';
+  pctx.fillText(objB, 382, pillY + 28);
+
+  // Invention name
+  pctx.textAlign = 'left';
+  pctx.fillStyle = '#0d2b6e';
+  pctx.font = '800 11px "Nunito", Arial, sans-serif';
+  pctx.fillText('MY INVENTION', 36, 140);
+  pctx.fillStyle = '#0c1a4a';
+  pctx.font = '700 30px "Fredoka One", "Arial Black", sans-serif';
+  pctx.fillText(invName, 36, 175);
+
+  // Sketch label
+  pctx.fillStyle = '#0d2b6e';
+  pctx.font = '800 11px "Nunito", Arial, sans-serif';
+  pctx.fillText('PROTOTYPE SKETCH', 36, 206);
+
+  // Drawing area border
+  const sketchY = 214, sketchH = H - 254;
+  pctx.strokeStyle = '#ebecf4';
+  pctx.lineWidth = 2;
+  roundRect(pctx, 36, sketchY, W - 72, sketchH, 10);
+  pctx.stroke();
+
+  // Paste drawing onto card
+  pctx.drawImage(drawCanvas, 36, sketchY, W - 72, sketchH);
+
+  // Footer
+  pctx.fillStyle = '#b0afc0';
+  pctx.font = '400 15px "Nunito", Arial, sans-serif';
+  pctx.textAlign = 'right';
+  pctx.fillText('Made with Build Up', W - 36, H - 16);
+
+  // Set download link
+  const dataUrl = previewCanvas.toDataURL('image/png');
+  const dl = document.getElementById('btn-download');
+  dl.href = dataUrl;
+  dl.download = invName.replace(/[^a-z0-9]/gi, '-').toLowerCase() + '.png';
+
+  document.getElementById('save-modal').classList.add('open');
+  document.getElementById('modal-close-btn').focus();
 }
 
-function triggerMilestone() {
-  milestoneCard.classList.add('visible');
-  takeawayCard.style.display = 'block';
-  milestoneCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  launchConfetti();
+function closeModal() {
+  document.getElementById('save-modal').classList.remove('open');
+  document.getElementById('btn-save').focus();
 }
 
-// CONFETTI
-const canvas = document.getElementById('confetti-canvas');
-const ctx = canvas.getContext('2d');
-let confettiPieces = [];
-let confettiRunning = false;
+document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+document.getElementById('modal-close-x').addEventListener('click', closeModal);
+document.getElementById('save-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('save-modal')) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
 
-const CONFETTI_COLORS = ['#ac1ca1','#ffca05','#ea0088','#1479d1','#ffa32a','#89d808'];
+// ── CONFETTI ──
+const confCanvas = document.getElementById('confetti-canvas');
+const cctx = confCanvas.getContext('2d');
+const CONF_COLORS = ['#ac1ca1','#ffa32a','#1479d1','#89d808','#0d2b6e','#ffca05'];
+let confPieces = [];
+let confRunning = false;
 
 function launchConfetti() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  confettiPieces = [];
-  for (let i = 0; i < 180; i++) {
-    confettiPieces.push({
-      x: Math.random() * canvas.width,
-      y: -10 - Math.random() * 100,
-      w: 8 + Math.random() * 8,
-      h: 4 + Math.random() * 6,
-      color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+  confCanvas.width = window.innerWidth;
+  confCanvas.height = window.innerHeight;
+  confPieces = [];
+  for (let i = 0; i < 160; i++) {
+    confPieces.push({
+      x: Math.random() * confCanvas.width,
+      y: -10 - Math.random() * 120,
+      w: 7 + Math.random() * 8,
+      h: 4 + Math.random() * 5,
+      color: CONF_COLORS[Math.floor(Math.random() * CONF_COLORS.length)],
       rot: Math.random() * Math.PI * 2,
-      vx: -2 + Math.random() * 4,
-      vy: 2 + Math.random() * 4,
-      vrot: (Math.random() - 0.5) * 0.15,
+      vx: -1.5 + Math.random() * 3,
+      vy: 2.5 + Math.random() * 3.5,
+      vr: (Math.random() - 0.5) * 0.12,
     });
   }
-  confettiRunning = true;
-  animateConfetti();
+  confRunning = true;
+  runConf();
 }
 
-function animateConfetti() {
-  if (!confettiRunning) return;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+function runConf() {
+  if (!confRunning) return;
+  cctx.clearRect(0, 0, confCanvas.width, confCanvas.height);
   let alive = 0;
-  confettiPieces.forEach(p => {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.rot += p.vrot;
-    p.vy += 0.05;
-    if (p.y < canvas.height + 20) alive++;
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
-    ctx.fillStyle = p.color;
-    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-    ctx.restore();
+  confPieces.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.04;
+    if (p.y < confCanvas.height + 20) alive++;
+    cctx.save();
+    cctx.translate(p.x, p.y); cctx.rotate(p.rot);
+    cctx.fillStyle = p.color;
+    cctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+    cctx.restore();
   });
-  if (alive > 0) requestAnimationFrame(animateConfetti);
-  else { confettiRunning = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  if (alive > 0) requestAnimationFrame(runConf);
+  else { confRunning = false; cctx.clearRect(0, 0, confCanvas.width, confCanvas.height); }
 }
 
-// initial spin for visual appeal
-setTimeout(() => {
-  buildDrum(drumA);
-  buildDrum(drumB);
-}, 100);
-
+buildDrum(drumA);
+buildDrum(drumB);
 </script>
 </body>
 </html>
-
